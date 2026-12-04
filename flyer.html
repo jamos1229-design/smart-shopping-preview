@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマート買い物 チラシ（A4印刷用）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    color: #3d3d3d;
+    background: #ddd;
+    line-height: 1.6;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff8ef;
+    padding: 12mm 12mm 10mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    background: linear-gradient(135deg, #ff9a3d, #ff7b54);
+    color: #fff;
+    border-radius: 18px;
+    text-align: center;
+    padding: 18px 16px 14px;
+  }
+  .head .app-name {
+    display: inline-block;
+    background: rgba(255,255,255,.25);
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 999px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+  }
+  .head h1 { font-size: 34px; line-height: 1.4; }
+  .head h1 .big { font-size: 44px; }
+  .head p { font-size: 16px; margin-top: 6px; }
+
+  h2 {
+    font-size: 20px;
+    color: #e0681f;
+    text-align: center;
+    margin: 16px 0 10px;
+  }
+
+  .cards { display: flex; gap: 10px; }
+  .card {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #ffe3c7;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(224,104,31,.08);
+  }
+  .card .num {
+    display: inline-block;
+    background: #ff8c42;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 4px; }
+  .card p { font-size: 13.5px; }
+
+  .example {
+    background: #fff3d6;
+    border: 2px dashed #f0b429;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .example b { color: #b97a0c; }
+
+  .steps { display: flex; gap: 10px; }
+  .step {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    font-size: 13.5px;
+  }
+  .step .n {
+    display: inline-block;
+    width: 26px; height: 26px;
+    background: #58b368;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .step b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+
+  .bottom { display: flex; gap: 14px; margin-top: 16px; align-items: stretch; }
+  .safe {
+    flex: 1.2;
+    background: #eef7ee;
+    border: 2px solid #bfe3c0;
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .safe h3 { font-size: 16px; color: #2f7a3e; margin-bottom: 6px; }
+  .safe ul { list-style: none; font-size: 14px; }
+  .safe li { padding: 3px 0 3px 24px; position: relative; }
+  .safe li::before {
+    content: "✓";
+    position: absolute; left: 2px; top: 3px;
+    color: #3d9950; font-weight: bold;
+  }
+  .qrbox {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #ffd9ae;
+    border-radius: 14px;
+    text-align: center;
+    padding: 12px;
+  }
+  .qrbox img { width: 52mm; height: 52mm; }
+  .qrbox p.lead { font-size: 17px; font-weight: bold; color: #e0681f; }
+  .qrbox p.small { font-size: 12px; color: #777; margin-top: 4px; word-break: break-all; }
+
+  .foot {
+    margin-top: auto;
+    text-align: center;
+    font-size: 12.5px;
+    color: #999;
+    padding-top: 10px;
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="head">
+    <div class="app-name">無料アプリ「スマート買い物」</div>
+    <h1>「1円安いから」って、<span class="big">遠くまで行って</span>いませんか？</h1>
+    <p>ガソリン代まで入れて計算すると、答えが変わることがあります。</p>
+  </div>
+
+  <h2>このアプリでできること</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="num">その1</span>
+      <h3>お店ごとの「値段メモ」</h3>
+      <p>「この洗剤は、あのお店が安かった」を、お店ごとにメモできます。バーコード読み取りでも登録できます。</p>
+    </div>
+    <div class="card">
+      <span class="num">その2</span>
+      <h3>ガソリン代まで入れた「一番安い買い方」</h3>
+      <p>買い物リストを作ると、燃費と距離からガソリン代まで計算して、今日はどこで買うのが一番安いか出してくれます。</p>
+    </div>
+    <div class="card">
+      <span class="num">その3</span>
+      <h3>近所のみんなと「値段の教え合い」</h3>
+      <p>ニックネームを決めるだけで、近所の人が入れた値段も見られます。「今日はあのお店が安いよ」を分かち合えます。</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <b>たとえば…</b> 10円安い品のために片道5キロのお店まで行くと、ガソリン代だけで往復100円近くかかることも。「近場で全部そろえた方が合計は安かった」が、数字ではっきり分かります。
+  </div>
+
+  <h2>使い方は、かんたん3ステップ</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>買い物リストを作る</b>買いたいものと、いつも行くお店を登録します。</div>
+    <div class="step"><span class="n">2</span><b>お店で値段を入れる</b>買い物のついでに値段を入れておくだけです。</div>
+    <div class="step"><span class="n">3</span><b>「今日」画面を見る</b>ガソリン代込みで一番安い買い方が分かります。</div>
+  </div>
+
+  <div class="bottom">
+    <div class="safe">
+      <h3>安心ポイント</h3>
+      <ul>
+        <li><b>ずっと無料</b>です</li>
+        <li><b>面倒な登録はいりません</b>（教え合いはニックネームだけ）</li>
+        <li><b>自分のデータは、自分のスマホの中</b>に保存されます</li>
+        <li>那珂川周辺のお店（ゆめマート／マックスバリュ／業務スーパー／トライアル／コスモス／ドラッグストアモリなど）で使えます</li>
+      </ul>
+    </div>
+    <div class="qrbox">
+      <p class="lead">スマホで読み取ってください</p>
+      <img src="qr_app.png" alt="スマート買い物のQRコード">
+      <p class="small">https://jamos1229-design.github.io/smart-shopping/</p>
+    </div>
+  </div>
+
+  <div class="foot">スマート買い物 ｜ 那珂川の買い物を、もっとお得に、もっと楽に。</div>
+
+</div>
+</body>
+</html>

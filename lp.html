@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマート買い物｜ガソリン代まで入れて、いちばん安い買い方をお知らせ</title>
+<meta name="description" content="那珂川の買い物をもっとお得に。お店ごとの値段メモ、ガソリン代まで入れた最安の買い回り計算、近所のみんなと値段の教え合いができる無料アプリです。">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background: #fff8ef;
+    color: #3d3d3d;
+    line-height: 1.8;
+    font-size: 17px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 48px; }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(135deg, #ff9a3d, #ff7b54);
+    color: #fff;
+    text-align: center;
+    padding: 44px 20px 40px;
+    border-radius: 0 0 32px 32px;
+  }
+  header .app-name {
+    display: inline-block;
+    background: rgba(255,255,255,.25);
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 999px;
+    padding: 2px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .1em;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 30px;
+    line-height: 1.45;
+    font-weight: bold;
+  }
+  header h1 .big { font-size: 38px; }
+  header p.sub {
+    margin-top: 14px;
+    font-size: 16px;
+    opacity: .95;
+  }
+
+  section { margin-top: 40px; }
+  h2 {
+    font-size: 22px;
+    text-align: center;
+    color: #e0681f;
+    margin-bottom: 20px;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    background: #ffb26b;
+    border-radius: 2px;
+    margin: 8px auto 0;
+  }
+
+  /* できること */
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(224,104,31,.10);
+    border: 2px solid #ffe3c7;
+  }
+  .card .num {
+    display: inline-block;
+    background: #ff8c42;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 0 14px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #333; }
+  .card p { font-size: 16px; }
+
+  /* 例え話ボックス */
+  .example {
+    background: #fff3d6;
+    border: 2px dashed #f0b429;
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-size: 15.5px;
+  }
+  .example b { color: #b97a0c; }
+
+  /* ステップ */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+  }
+  .step .n {
+    flex: 0 0 auto;
+    width: 38px; height: 38px;
+    background: #58b368;
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 19px;
+  }
+  .step h3 { font-size: 17px; }
+  .step p { font-size: 15px; color: #555; }
+
+  /* 安心ポイント */
+  .safe {
+    background: #eef7ee;
+    border-radius: 20px;
+    padding: 22px 20px;
+    border: 2px solid #bfe3c0;
+  }
+  .safe ul { list-style: none; }
+  .safe li {
+    padding: 8px 0 8px 30px;
+    position: relative;
+    font-size: 16px;
+    border-bottom: 1px dotted #bcd8bc;
+  }
+  .safe li:last-child { border-bottom: none; }
+  .safe li::before {
+    content: "✓";
+    position: absolute; left: 2px; top: 8px;
+    color: #3d9950; font-weight: bold; font-size: 19px;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px 20px;
+    box-shadow: 0 4px 14px rgba(224,104,31,.15);
+    border: 2px solid #ffd9ae;
+  }
+  .cta .btn {
+    display: block;
+    background: linear-gradient(135deg, #ff9a3d, #ff7b54);
+    color: #fff;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 16px 20px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #d95f1e;
+    margin-bottom: 22px;
+  }
+  .cta .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #d95f1e; }
+  .cta img { width: 200px; height: 200px; }
+  .cta p.small { font-size: 14px; color: #777; margin-top: 10px; }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+    margin-top: 36px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="app-name">無料アプリ「スマート買い物」</div>
+  <h1>「1円安いから」って、<br><span class="big">遠くまで行って</span><br>いませんか？</h1>
+  <p class="sub">ガソリン代まで入れて計算すると、<br>答えが変わることがあります。</p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>このアプリでできること</h2>
+
+    <div class="card">
+      <span class="num">その1</span>
+      <h3>お店ごとの「値段メモ」</h3>
+      <p>「この洗剤は、あのお店が安かった」——そんな値段を、お店ごとにメモしておけます。商品のバーコードを読み取るだけでも登録できます。チラシと見比べるときにも便利です。</p>
+    </div>
+
+    <div class="card">
+      <span class="num">その2</span>
+      <h3>ガソリン代まで入れた「一番安い買い方」</h3>
+      <p>買い物リストを作ると、車の燃費と距離からガソリン代まで計算して、「今日はどこで買うのが一番安いか」を出してくれます。</p>
+    </div>
+
+    <div class="example">
+      <b>たとえば…</b><br>
+      10円安い品のために、片道5キロのお店まで行くと、ガソリン代だけで往復100円近くかかることも。「近場で全部そろえた方が、合計は安かった」ということが、数字ではっきり分かります。
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <span class="num">その3</span>
+      <h3>近所のみんなと「値段の教え合い」</h3>
+      <p>ニックネームを決めるだけで、近所の人が入れた値段も見られるようになります。「今日はあのお店が安いよ」が、みんなで分かち合えます。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>使い方は、かんたん3ステップ</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div>
+          <h3>買い物リストを作る</h3>
+          <p>買いたいものをリストに入れます。いつも行くお店も登録しておきましょう。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div>
+          <h3>お店で値段を入れる</h3>
+          <p>買い物のついでに、そのお店での値段を入れておくだけ。バーコード読み取りでも登録できます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div>
+          <h3>「今日」画面で一番安い組み合わせを見る</h3>
+          <p>ガソリン代まで入れた合計で、「今日はこのお店とこのお店」という買い方が分かります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>安心ポイント</h2>
+    <div class="safe">
+      <ul>
+        <li><b>ずっと無料</b>です。お金はかかりません。</li>
+        <li><b>面倒な登録はいりません。</b>開いたらすぐ使えます。（値段の教え合いを使うときだけ、ニックネームを決めます）</li>
+        <li><b>自分のデータは、自分のスマホの中</b>に保存されます。</li>
+        <li>那珂川周辺のお店（ゆめマート、マックスバリュ、業務スーパー、トライアル、コスモス、ドラッグストアモリなど）で、そのまま使えます。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <a class="btn" href="https://jamos1229-design.github.io/smart-shopping/">▶ アプリを開く（無料）</a>
+      <img src="qr_app.png" alt="スマート買い物のQRコード">
+      <p class="small">スマホのカメラで読み取っても開けます。<br>ホーム画面に追加すると、アプリのように使えます。</p>
+    </div>
+  </section>
+
+  <footer>
+    スマート買い物 ｜ 那珂川の買い物を、もっとお得に、もっと楽に。
+  </footer>
+
+</div>
+</body>
+</html>
